@@ -17,6 +17,20 @@ export default function Projects() {
       tagClass: "badge-java"
     },
     {
+      title: "Water Bottle E-Commerce Store",
+      category: "Full-Stack Web App",
+      description: "Designed and built a complete e-commerce platform specialized in customizable smart water bottles, featuring dynamic configuration and checkout.",
+      techStack: ["React.js", "Spring Boot", "MySQL", "REST APIs", "Stripe API"],
+      features: [
+        "Created an interactive user interface in React.js for browsing, filtering, and customizing bottle capacities and colors.",
+        "Engineered secure Spring Boot controllers handling checkout requests, shopping carts, and inventories.",
+        "Integrated external Stripe payment gateways to validate sessions and record transactions in MySQL tables."
+      ],
+      githubUrl: "https://github.com/Saurabh280604",
+      tagClass: "badge-spring",
+      isPremiumHighlight: true
+    },
+    {
       title: "AI Smart Document Verification System",
       category: "Computer Vision & AI",
       description: "Engineered an intelligent automation workflow that leverages computer vision to automatically verify candidate document profiles.",
@@ -27,8 +41,7 @@ export default function Projects() {
         "Automated manual verification checks, dramatically accelerating validation times and reducing human error."
       ],
       githubUrl: "https://github.com/Saurabh280604",
-      tagClass: "badge-python",
-      isPremiumHighlight: true
+      tagClass: "badge-python"
     },
     {
       title: "URL Shortener with Analytics",
@@ -44,6 +57,23 @@ export default function Projects() {
       tagClass: "badge-mysql"
     }
   ];
+
+  const getBadgeClass = (tech, defaultClass) => {
+    switch (tech) {
+      case 'Java': return 'badge-java';
+      case 'Spring Boot': return 'badge-spring';
+      case 'MySQL': return 'badge-mysql';
+      case 'Python': return 'badge-python';
+      case 'JWT Auth': return 'bg-purple-500/10 text-purple-400 border border-purple-500/20';
+      case 'REST APIs': return 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20';
+      case 'OpenCV': return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+      case 'AI APIs': return 'bg-pink-500/10 text-pink-400 border border-pink-500/20';
+      case 'Script Automation': return 'bg-blue-500/10 text-blue-400 border border-blue-500/20';
+      case 'React.js': return 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20';
+      case 'Stripe API': return 'bg-amber-500/10 text-amber-400 border border-amber-500/20';
+      default: return defaultClass;
+    }
+  };
 
   return (
     <section id="projects" className="py-20 md:py-28 border-t border-gray-900/60 relative">
@@ -63,7 +93,7 @@ export default function Projects() {
         </motion.div>
 
         {/* Projects Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           {projects.map((project, index) => (
             <motion.div
               key={index}
@@ -80,25 +110,16 @@ export default function Projects() {
               <div className="p-6 space-y-4">
                 {/* Tech Badges */}
                 <div className="flex flex-wrap gap-2 text-[10px] font-mono font-bold tracking-wider">
-                  {project.techStack.map((tech, idx) => {
-                    let badgeColor = project.tagClass;
-                    // customize badge color for non-standard tags
-                    if (tech === "JWT Auth") badgeColor = "bg-purple-500/10 text-purple-400 border border-purple-500/20";
-                    if (tech === "REST APIs") badgeColor = "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20";
-                    if (tech === "OpenCV") badgeColor = "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
-                    if (tech === "AI APIs") badgeColor = "bg-pink-500/10 text-pink-400 border border-pink-500/20";
-                    if (tech === "Script Automation") badgeColor = "bg-blue-500/10 text-blue-400 border border-blue-500/20";
-                    return (
-                      <span key={idx} className={`px-2 py-0.5 rounded ${badgeColor}`}>
-                        {tech}
-                      </span>
-                    );
-                  })}
+                  {project.techStack.map((tech, idx) => (
+                    <span key={idx} className={`px-2 py-0.5 rounded ${getBadgeClass(tech, project.tagClass)}`}>
+                      {tech}
+                    </span>
+                  ))}
                 </div>
                 
                 {/* Title */}
                 <div>
-                  <span className="text-[10px] font-mono text-cyan-450 uppercase tracking-widest block mb-1">{project.category}</span>
+                  <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block mb-1">{project.category}</span>
                   <h3 className="text-xl font-bold text-white font-display hover:text-cyan-400 transition-colors">
                     {project.title}
                   </h3>
@@ -113,7 +134,7 @@ export default function Projects() {
                   {project.features.map((feat, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <i className="fa-solid fa-angle-right text-cyan-500 mt-0.5 flex-shrink-0"></i>
-                      <span>{ptClean(feat)}</span>
+                      <span>{feat}</span>
                     </li>
                   ))}
                 </ul>
@@ -138,9 +159,4 @@ export default function Projects() {
       </div>
     </section>
   );
-}
-
-// Simple cleaner helper
-function ptClean(str) {
-  return str;
 }
